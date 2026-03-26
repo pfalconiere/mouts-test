@@ -75,9 +75,59 @@ cypress/
 
 ## CI/CD
 
-Tests run automatically on push and pull requests via GitHub Actions. See `.github/workflows/cypress.yml` for configuration.
+Tests run automatically on push and pull requests to `main` via GitHub Actions.
 
-Artifacts available after each CI run:
-- Test videos (`.mp4`)
-- Failure screenshots
-- HTML test report (downloadable)
+### Pipeline Overview
+
+The workflow (`.github/workflows/cypress.yml`) executes the following steps:
+
+1. Checkout code and install dependencies
+2. Run all 46 Cypress tests in headless mode
+3. Merge individual JSON reports into a single file
+4. Generate an HTML report with test run number and timestamp in the title
+5. Upload artifacts
+
+### Artifacts
+
+After each pipeline run, three artifacts are available for download:
+
+| Artifact | Description | Retention |
+|----------|-------------|-----------|
+| **cypress-videos** | Screen recordings of every spec file (`.mp4`) | 7 days |
+| **cypress-screenshots** | Screenshots of failed tests (only on failure) | 7 days |
+| **cypress-test-report** | Full HTML report with results, durations and details | 30 days |
+
+### How to Download Artifacts
+
+1. Go to the repository on GitHub
+2. Click the **Actions** tab
+3. Select the desired workflow run (e.g. the latest "Cypress Tests")
+4. Scroll down to the **Artifacts** section at the bottom of the run page
+5. Click on the artifact name to download the `.zip` file
+
+You can also download via CLI:
+
+```bash
+# List recent runs
+gh run list
+
+# Download all artifacts from the latest run
+gh run download <run-id>
+
+# Download only the HTML report
+gh run download <run-id> -n cypress-test-report
+
+# Download only the videos
+gh run download <run-id> -n cypress-videos
+```
+
+### Local Report Generation
+
+To generate the HTML report locally after running tests:
+
+```bash
+npx cypress run
+npm run report:merge
+npm run report:generate
+# Report saved to cypress/reports/html/report.html
+```
