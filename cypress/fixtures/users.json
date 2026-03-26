@@ -1,0 +1,18 @@
+{
+  "validUser": {
+    "nome": "QA Tester",
+    "email": "qa_tester@qa.com",
+    "password": "teste123",
+    "administrador": "true"
+  },
+  "nonAdminUser": {
+    "nome": "Non Admin User",
+    "email": "nonadmin@qa.com",
+    "password": "teste123",
+    "administrador": "false"
+  },
+  "invalidUser": {
+    "email": "nonexistent@qa.com",
+    "password": "wrongpassword"
+  }
+}

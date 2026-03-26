@@ -1,0 +1,14 @@
+{
+  "validProduct": {
+    "nome": "Product QA Test",
+    "preco": 100,
+    "descricao": "Product for automated testing",
+    "quantidade": 10
+  },
+  "updatedProduct": {
+    "nome": "Product QA Updated",
+    "preco": 200,
+    "descricao": "Updated product for automated testing",
+    "quantidade": 20
+  }
+}

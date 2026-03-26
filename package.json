@@ -1,0 +1,25 @@
+{
+  "name": "mouts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cypress run",
+    "test:api": "npx cypress run --spec 'cypress/e2e/api/**'",
+    "test:frontend": "npx cypress run --spec 'cypress/e2e/frontend/**'",
+    "cy:open": "npx cypress open",
+    "report:merge": "npx mochawesome-merge cypress/reports/json/*.json -o cypress/reports/merged-report.json",
+    "report:generate": "npx marge cypress/reports/merged-report.json -f report -o cypress/reports/html",
+    "report:clean": "rm -rf cypress/reports"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^15.13.0",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2"
+  }
+}
