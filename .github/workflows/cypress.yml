@@ -1,0 +1,66 @@
+name: Cypress Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  cypress-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Cypress tests
+        uses: cypress-io/github-action@v6
+        with:
+          install: false
+        env:
+          CYPRESS_VIDEO: true
+          REPORT_TITLE: "ServeRest Cypress Tests — Run #${{ github.run_number }} | ${{ github.workflow }} | ${{ github.event_name }}"
+
+      - name: Merge test reports
+        if: always()
+        run: npx mochawesome-merge cypress/reports/json/*.json -o cypress/reports/merged-report.json
+
+      - name: Generate HTML report
+        if: always()
+        run: |
+          TIMESTAMP=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
+          npx marge cypress/reports/merged-report.json -f report -o cypress/reports/html \
+            --reportTitle "ServeRest Cypress Tests — Run #${{ github.run_number }} | ${{ github.workflow }} | ${TIMESTAMP}"
+
+      - name: Upload test videos
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-videos
+          path: cypress/videos/
+          retention-days: 7
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots/
+          retention-days: 7
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-test-report
+          path: cypress/reports/html/
+          retention-days: 30
